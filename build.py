@@ -5,35 +5,35 @@ SITE = "/downloads/anaelle-site"
 # (code, name, arabic_desc, price_or_None, [photo files])
 families = [
     ("The Scarf Collection", "A petite flap shoulder bag finished with a playful scarf.", [
-        ("ANL-GR-01", "Olive Bloom", "شنطة زيتي بسكارف", None,
+        ("ANL-GR-01", "Olive Bloom", "شنطة زيتي بسكارف", (350, 400),
          ["post2-slide5-def4035a.png", "post2-slide6-dbd72c95.png"]),
-        ("ANL-BK-02", "Noir Classic", "شنطة سوداء بسكارف", None,
+        ("ANL-BK-02", "Noir Classic", "شنطة سوداء بسكارف", (350, 400),
          ["post2-slide1-3a84d5c6.png", "post2-slide2-0c3fc832.png"]),
-        ("ANL-BR-03", "Mocha Elegance", "شنطة بني بسكارف", None,
+        ("ANL-BR-03", "Mocha Elegance", "شنطة بني بسكارف", (350, 400),
          ["post2-slide3-0a9e4692.png", "post2-slide4-a4e5ad87.png"]),
     ]),
     ("The Tote Collection", "A glossy everyday tote with hand-knotted handles. Roomy enough for your whole day.", [
-        ("ANL-BK-04", "Onyx Tote", "شنطة توت سوداء", None,
+        ("ANL-BK-04", "Onyx Tote", "شنطة توت سوداء", (450, 550),
          ["post3-slide3-94d24c71.png", "post3-slide4-f8b99858.png"]),
-        ("ANL-BG-05", "Latte Everyday", "شنطة توت بيج", None,
+        ("ANL-BG-05", "Latte Everyday", "شنطة توت بيج", (450, 550),
          ["post3-slide5-555f0e0b.png", "post3-slide6-9fbeff79.png"]),
-        ("ANL-BRG-06", "Burgundy Shine", "شنطة توت برجاندي", None,
+        ("ANL-BRG-06", "Burgundy Shine", "شنطة توت برجاندي", (450, 550),
          ["img7.jpg", "img1.jpg", "post3-slide1-9c02aa9f.png", "post3-slide2-93bf1535.png"]),
     ]),
     ("The Belt Collection", "Our signature structured silhouette with a belt detail and gold-tone hardware.", [
-        ("ANL-BW-07", "Duo Classic", "أبيض في أسود بحزام", None,
+        ("ANL-BW-07", "Duo Classic", "أبيض في أسود بحزام", (550, 700),
          ["post1-slide1-06ac5fc7.png", "post1-slide2-8cabf829.png"]),
-        ("ANL-HV-08", "Havana Belt", "هافانا بحزام", None,
+        ("ANL-HV-08", "Havana Belt", "هافانا بحزام", (550, 700),
          ["post1-slide3-26a5351d.png", "post1-slide4-4ec93bd4.png"]),
-        ("ANL-OW-09", "Ivory Pearl", "أوف وايت بحزام", None,
+        ("ANL-OW-09", "Ivory Pearl", "أوف وايت بحزام", (550, 700),
          ["post1-slide5-18f65ef8.png", "post1-slide6-486d01bd.png"]),
     ]),
     ("The Baguette Collection", "A sleek shoulder baguette with a gold-letter clasp. Your everyday city companion.", [
-        ("ANL-BK-10", "Noir Mini", "باجيت سوداء لوجو", None,
+        ("ANL-BK-10", "Noir Mini", "باجيت سوداء لوجو", (350, 400),
          ["post5-slide3-81f71e79.png", "post5-slide4-2f2e7a00.png"]),
-        ("ANL-BRG-11", "Ruby Charm", "باجيت نبيتي لوجو", None,
+        ("ANL-BRG-11", "Ruby Charm", "باجيت نبيتي لوجو", (350, 400),
          ["post5-slide1-546cf0a5.png", "post5-slide2-94ae21c0.png"]),
-        ("ANL-BR-12", "Hazelnut Chic", "باجيت بني لوجو", None,
+        ("ANL-BR-12", "Hazelnut Chic", "باجيت بني لوجو", (350, 400),
          ["post5-slide5-58c1e0a1.png"]),
     ]),
     ("The Monogram Collection", "Monogram canvas with a detachable strap. Goes with everything, everywhere.", [
@@ -43,11 +43,11 @@ families = [
          ["image-92dcfa7c.jpg", "image-f880a93e.jpg", "image-f164cdbc.jpg", "image-ef1228cc.jpg"]),
     ]),
     ("The Mini Dome Collection", "A classic dome shape in printed canvas with leather trim. Timeless and polished.", [
-        ("ANL-BK-16", "Petite Noir", "ميني دوم سوداء", None,
+        ("ANL-BK-16", "Petite Noir", "ميني دوم سوداء", (250, 300),
          ["post4-slide6-dc4e21de.png", "post4-slide7-fbae8af3.png", "post4-slide5-d77bcca1.png"]),
-        ("ANL-RD-17", "Rouge Dome", "ميني دوم نبيتي في بيج", None,
+        ("ANL-RD-17", "Rouge Dome", "ميني دوم نبيتي في بيج", (250, 300),
          ["post4-slide1-5a67fe79.png", "post4-slide2-8a838dfe.png"]),
-        ("ANL-BR-18", "Checkered Mini", "ميني دوم كاروهات بني", None,
+        ("ANL-BR-18", "Checkered Mini", "ميني دوم كاروهات بني", (250, 300),
          ["post4-slide3-9ff647b0.png", "post4-slide4-8d71aebf.png"]),
     ]),
 ]
@@ -67,7 +67,7 @@ def card_html(code, name, arabic, price, photos):
         new, old = price
         price_html = f'<div class="price"><span class="now">{new} EGP</span> <span class="was">{old} EGP</span> <span class="sale-tag">Sale</span></div>'
     return f'''
-      <article class="card{" sold" if sold else ""}" id="{code.lower()}">
+      <article class="card reveal{" sold" if sold else ""}" id="{code.lower()}">
         <div class="card-media">
           <img class="main-img" src="{photos[0]}" alt="{name}">
           {'<span class="soldout-tag">Sold out</span>' if sold else ''}
@@ -85,7 +85,7 @@ sections = []
 for fam, fam_desc, items in families:
     cards = "\n".join(card_html(*it) for it in items)
     sections.append(f'''
-    <div class="family">
+    <div class="family reveal">
       <h3 class="family-name">{fam}</h3>
       <p class="family-desc">{fam_desc}</p>
     </div>
@@ -105,13 +105,15 @@ html = f'''<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&family=Cairo:wght@300;400&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header class="nav">
   <div class="nav-inner">
-    <a class="wordmark" href="#top">ANAELLE</a>
+    <a class="wordmark" href="#top"><img class="logo-nav" src="logo.png" alt="Anaelle"></a>
     <nav class="nav-links">
       <a href="#collection">Collection</a>
       <a href="#order">Order</a>
@@ -122,8 +124,7 @@ html = f'''<!DOCTYPE html>
 
 <section class="hero" id="top">
   <div class="hero-text">
-    <p class="eyebrow">Bags & Accessories</p>
-    <h1>Anaelle</h1>
+    <img class="logo-hero" src="logo.png" alt="Anaelle, Bags and Accessories">
     <p class="tagline">Pieces made to be carried everywhere.<br>From morning coffee to midnight plans.</p>
     <a class="btn" href="#collection">Shop the Collection</a>
   </div>
@@ -133,7 +134,7 @@ html = f'''<!DOCTYPE html>
 </section>
 
 <section class="collection" id="collection">
-  <div class="section-head">
+  <div class="section-head reveal">
     <h2>The Collection</h2>
     <p class="section-sub">Every piece, by name and code. Send us the code when you order.</p>
   </div>
@@ -141,7 +142,7 @@ html = f'''<!DOCTYPE html>
 </section>
 
 <section class="order" id="order">
-  <div class="order-inner">
+  <div class="order-inner reveal">
     <h2>How to Order</h2>
     <p>See something you love? Send us a message on Instagram with the name or code of the bag, and we'll take it from there.</p>
     <a class="btn btn-gold" href="https://instagram.com/anaelle.eg" target="_blank" rel="noopener">Order via Instagram DM</a>
