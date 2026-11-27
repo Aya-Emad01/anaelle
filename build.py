@@ -2,141 +2,94 @@ import os
 
 SITE = "/downloads/anaelle-site"
 
-products = [
-    {
-        "name": "Signature Belt Bag",
-        "confirmed": True,
-        "desc": "The bag that started it all. A structured silhouette with our signature belt detail and gold-tone hardware.",
-        "price": None,
-        "photos": [
-            ("post1-slide1-06ac5fc7.png", "Black & White"),
-            ("post1-slide2-8cabf829.png", "Black & White"),
-            ("post1-slide3-26a5351d.png", "Brown"),
-            ("post1-slide4-4ec93bd4.png", "Brown"),
-            ("post1-slide5-18f65ef8.png", "White"),
-            ("post1-slide6-486d01bd.png", "White"),
-        ],
-        "colors": ["Black & White", "Brown", "White"],
-    },
-    {
-        "name": "Scarf Mini",
-        "confirmed": False,
-        "desc": "A petite flap shoulder bag finished with a playful polka-dot scarf. Small in size, big on charm.",
-        "price": None,
-        "photos": [
-            ("post2-slide1-3a84d5c6.png", "Black"),
-            ("post2-slide2-0c3fc832.png", "Black"),
-            ("post2-slide3-0a9e4692.png", "Brown"),
-            ("post2-slide4-a4e5ad87.png", "Brown"),
-            ("post2-slide5-def4035a.png", "Olive Green"),
-            ("post2-slide6-dbd72c95.png", "Olive Green"),
-        ],
-        "colors": ["Black", "Brown", "Olive Green"],
-    },
-    {
-        "name": "Knotted Tote",
-        "confirmed": False,
-        "desc": "A glossy everyday tote with hand-knotted handles. Roomy enough for your whole day.",
-        "price": None,
-        "photos": [
-            ("img7.jpg", "Burgundy"),
-            ("img1.jpg", "Burgundy"),
-            ("post3-slide1-9c02aa9f.png", "Burgundy"),
-            ("post3-slide2-93bf1535.png", "Burgundy"),
-            ("post3-slide3-94d24c71.png", "Black"),
-            ("post3-slide4-f8b99858.png", "Black"),
-            ("post3-slide5-555f0e0b.png", "Beige"),
-            ("post3-slide6-9fbeff79.png", "Beige"),
-        ],
-        "colors": ["Burgundy", "Black", "Beige"],
-    },
-    {
-        "name": "Monogram Dome",
-        "confirmed": False,
-        "desc": "A classic dome shape in printed canvas with leather trim. Timeless, polished, unmistakable.",
-        "price": None,
-        "photos": [
-            ("post4-slide1-5a67fe79.png", "Beige & Burgundy"),
-            ("post4-slide2-8a838dfe.png", "Beige & Burgundy"),
-            ("post4-slide3-9ff647b0.png", "Brown Checkered"),
-            ("post4-slide4-8d71aebf.png", "Brown Checkered"),
-            ("post4-slide5-d77bcca1.png", "Black"),
-            ("post4-slide6-dc4e21de.png", "Black"),
-            ("post4-slide7-fbae8af3.png", "Black"),
-        ],
-        "colors": ["Beige & Burgundy", "Brown Checkered", "Black"],
-    },
-    {
-        "name": "City Shoulder Bag",
-        "confirmed": False,
-        "desc": "A sleek shoulder bag with a gold-letter clasp. Your everyday city companion.",
-        "price": None,
-        "photos": [
-            ("post5-slide1-546cf0a5.png", "Red"),
-            ("post5-slide2-94ae21c0.png", "Red"),
-            ("post5-slide3-81f71e79.png", "Black"),
-            ("post5-slide4-2f2e7a00.png", "Black"),
-            ("post5-slide5-58c1e0a1.png", "Brown"),
-        ],
-        "colors": ["Red", "Black", "Brown"],
-    },
-    {
-        "name": "Pink Monogram Bag",
-        "confirmed": False,
-        "desc": "Soft pink monogram canvas with a detachable strap. Goes with everything, everywhere.",
-        "price": (300, 400),
-        "photos": [
-            ("image-92dcfa7c.jpg", "Pink"),
-            ("image-f880a93e.jpg", "Pink"),
-            ("image-f164cdbc.jpg", "Pink"),
-            ("image-ef1228cc.jpg", "Pink"),
-        ],
-        "colors": ["Pink"],
-    },
-    {
-        "name": "Black Monogram Bag",
-        "confirmed": False,
-        "desc": "The classic black monogram, dressed up or down. A forever piece.",
-        "price": (300, 400),
-        "photos": [
-            ("image-fb74fe15.jpg", "Black"),
-            ("image-a1869fac.jpg", "Black"),
-            ("image-585043a7.jpg", "Black"),
-            ("image-c152bc6a.jpg", "Black"),
-            ("image-0f8bb6fb.jpg", "Black"),
-        ],
-        "colors": ["Black"],
-    },
+# (code, name, arabic_desc, price_or_None, [photo files])
+families = [
+    ("The Scarf Collection", "A petite flap shoulder bag finished with a playful scarf.", [
+        ("ANL-GR-01", "Olive Bloom", "شنطة زيتي بسكارف", None,
+         ["post2-slide5-def4035a.png", "post2-slide6-dbd72c95.png"]),
+        ("ANL-BK-02", "Noir Classic", "شنطة سوداء بسكارف", None,
+         ["post2-slide1-3a84d5c6.png", "post2-slide2-0c3fc832.png"]),
+        ("ANL-BR-03", "Mocha Elegance", "شنطة بني بسكارف", None,
+         ["post2-slide3-0a9e4692.png", "post2-slide4-a4e5ad87.png"]),
+    ]),
+    ("The Tote Collection", "A glossy everyday tote with hand-knotted handles. Roomy enough for your whole day.", [
+        ("ANL-BK-04", "Onyx Tote", "شنطة توت سوداء", None,
+         ["post3-slide3-94d24c71.png", "post3-slide4-f8b99858.png"]),
+        ("ANL-BG-05", "Latte Everyday", "شنطة توت بيج", None,
+         ["post3-slide5-555f0e0b.png", "post3-slide6-9fbeff79.png"]),
+        ("ANL-BRG-06", "Burgundy Shine", "شنطة توت برجاندي", None,
+         ["img7.jpg", "img1.jpg", "post3-slide1-9c02aa9f.png", "post3-slide2-93bf1535.png"]),
+    ]),
+    ("The Belt Collection", "Our signature structured silhouette with a belt detail and gold-tone hardware.", [
+        ("ANL-BW-07", "Duo Classic", "أبيض في أسود بحزام", None,
+         ["post1-slide1-06ac5fc7.png", "post1-slide2-8cabf829.png"]),
+        ("ANL-HV-08", "Havana Belt", "هافانا بحزام", None,
+         ["post1-slide3-26a5351d.png", "post1-slide4-4ec93bd4.png"]),
+        ("ANL-OW-09", "Ivory Pearl", "أوف وايت بحزام", None,
+         ["post1-slide5-18f65ef8.png", "post1-slide6-486d01bd.png"]),
+    ]),
+    ("The Baguette Collection", "A sleek shoulder baguette with a gold-letter clasp. Your everyday city companion.", [
+        ("ANL-BK-10", "Noir Mini", "باجيت سوداء لوجو", None,
+         ["post5-slide3-81f71e79.png", "post5-slide4-2f2e7a00.png"]),
+        ("ANL-BRG-11", "Ruby Charm", "باجيت نبيتي لوجو", None,
+         ["post5-slide1-546cf0a5.png", "post5-slide2-94ae21c0.png"]),
+        ("ANL-BR-12", "Hazelnut Chic", "باجيت بني لوجو", None,
+         ["post5-slide5-58c1e0a1.png"]),
+    ]),
+    ("The Monogram Collection", "Monogram canvas with a detachable strap. Goes with everything, everywhere.", [
+        ("ANL-BK-13", "Sparkle Monogram", "سوداء مونو جرام", (300, 400),
+         ["image-fb74fe15.jpg", "image-a1869fac.jpg", "image-585043a7.jpg", "image-c152bc6a.jpg", "image-0f8bb6fb.jpg"]),
+        ("ANL-BG-14", "Vintage Monogram", "بيج مونو جرام", (300, 400),
+         ["image-92dcfa7c.jpg", "image-f880a93e.jpg", "image-f164cdbc.jpg", "image-ef1228cc.jpg"]),
+    ]),
+    ("The Mini Dome Collection", "A classic dome shape in printed canvas with leather trim. Timeless and polished.", [
+        ("ANL-BK-16", "Petite Noir", "ميني دوم سوداء", None,
+         ["post4-slide6-dc4e21de.png", "post4-slide7-fbae8af3.png", "post4-slide5-d77bcca1.png"]),
+        ("ANL-RD-17", "Rouge Dome", "ميني دوم نبيتي في بيج", None,
+         ["post4-slide1-5a67fe79.png", "post4-slide2-8a838dfe.png"]),
+        ("ANL-BR-18", "Checkered Mini", "ميني دوم كاروهات بني", None,
+         ["post4-slide3-9ff647b0.png", "post4-slide4-8d71aebf.png"]),
+    ]),
 ]
 
-def card_html(p, idx):
-    photos = "".join(
-        f'<button class="thumb{" active" if i==0 else ""}" data-full="imgs/{fn}" data-color="{c}" aria-label="Photo {i+1}: {c}"><img src="imgs/{fn}" alt="{p["name"]} in {c}" loading="lazy"></button>'
-        for i, (fn, c) in enumerate(p["photos"])
-    )
-    first_fn, first_c = p["photos"][0]
-    if p["price"]:
-        new, old = p["price"]
-        price = f'<div class="price"><span class="now">{new} EGP</span> <span class="was">{old} EGP</span> <span class="sale-tag">Sale</span></div>'
-    else:
-        price = ""
-    chips = " · ".join(p["colors"])
+def card_html(code, name, arabic, price, photos):
+    thumbs = ""
+    if len(photos) > 1:
+        thumbs = '<div class="thumbs">' + "".join(
+            f'<button class="thumb{" active" if i==0 else ""}" data-full="imgs/{fn}" aria-label="Photo {i+1} of {name}"><img src="imgs/{fn}" alt="{name}, photo {i+1}" loading="lazy"></button>'
+            for i, fn in enumerate(photos)
+        ) + '</div>'
+    price_html = ""
+    if price:
+        new, old = price
+        price_html = f'<div class="price"><span class="now">{new} EGP</span> <span class="was">{old} EGP</span> <span class="sale-tag">Sale</span></div>'
     return f'''
-      <article class="card" id="p{idx}">
+      <article class="card" id="{code.lower()}">
         <div class="card-media">
-          <img class="main-img" src="imgs/{first_fn}" alt="{p["name"]} in {first_c}">
-          <span class="color-label">{first_c}</span>
+          <img class="main-img" src="imgs/{photos[0]}" alt="{name}">
         </div>
-        <div class="thumbs">{photos}</div>
+        {thumbs}
         <div class="card-body">
-          <h3>{p["name"]}</h3>
-          <p class="colors">{chips}</p>
-          <p class="desc">{p["desc"]}</p>
-          {price}
+          <h3>{name}</h3>
+          <p class="code">{code}</p>
+          <p class="ar" dir="rtl" lang="ar">{arabic}</p>
+          {price_html}
         </div>
       </article>'''
 
-cards = "\n".join(card_html(p, i + 1) for i, p in enumerate(products))
+sections = []
+for fam, fam_desc, items in families:
+    cards = "\n".join(card_html(*it) for it in items)
+    sections.append(f'''
+    <div class="family">
+      <h3 class="family-name">{fam}</h3>
+      <p class="family-desc">{fam_desc}</p>
+    </div>
+    <div class="grid">
+{cards}
+    </div>''')
+
+collection = "\n".join(sections)
 
 html = f'''<!DOCTYPE html>
 <html lang="en">
@@ -147,7 +100,7 @@ html = f'''<!DOCTYPE html>
 <meta name="description" content="Anaelle: handcrafted-look bags and accessories. Shop the collection and order via Instagram.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&family=Cairo:wght@300;400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -171,24 +124,22 @@ html = f'''<!DOCTYPE html>
     <a class="btn" href="#collection">Shop the Collection</a>
   </div>
   <div class="hero-media">
-    <img src="imgs/img7.jpg" alt="Anaelle knotted tote in burgundy">
+    <img src="imgs/img7.jpg" alt="Anaelle Burgundy Shine tote">
   </div>
 </section>
 
 <section class="collection" id="collection">
   <div class="section-head">
     <h2>The Collection</h2>
-    <p class="section-sub">Each style, in every color we carry.</p>
+    <p class="section-sub">Every piece, by name and code. Send us the code when you order.</p>
   </div>
-  <div class="grid">
-{cards}
-  </div>
+{collection}
 </section>
 
 <section class="order" id="order">
   <div class="order-inner">
     <h2>How to Order</h2>
-    <p>See something you love? Send us a message on Instagram with the bag and color you want, and we'll take it from there.</p>
+    <p>See something you love? Send us a message on Instagram with the name or code of the bag, and we'll take it from there.</p>
     <a class="btn btn-gold" href="https://instagram.com/anaelle.eg" target="_blank" rel="noopener">Order via Instagram DM</a>
   </div>
 </section>
@@ -216,179 +167,6 @@ html = f'''<!DOCTYPE html>
 </body>
 </html>'''
 
-css = ''':root {
-  --cream: #faf6ec;
-  --cream-2: #f3ecdc;
-  --gold: #b9975b;
-  --gold-dark: #9a7a40;
-  --ink: #2f2820;
-  --muted: #7d7264;
-  --line: #e4dac4;
-}
-
-* { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  background: var(--cream);
-  color: var(--ink);
-  font-family: 'Jost', sans-serif;
-  font-weight: 300;
-  line-height: 1.6;
-}
-img { display: block; }
-
-h1, h2, h3, .wordmark, .footer-mark {
-  font-family: 'Cormorant Garamond', serif;
-  font-weight: 500;
-  letter-spacing: .04em;
-}
-
-/* Nav */
-.nav {
-  position: sticky; top: 0; z-index: 50;
-  background: rgba(250, 246, 236, .92);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--line);
-}
-.nav-inner {
-  max-width: 1180px; margin: 0 auto; padding: 14px 24px;
-  display: flex; align-items: center; justify-content: space-between;
-}
-.wordmark { font-size: 22px; letter-spacing: .28em; color: var(--ink); text-decoration: none; }
-.nav-links a {
-  color: var(--muted); text-decoration: none; font-size: 13px;
-  letter-spacing: .18em; text-transform: uppercase; margin-left: 28px;
-  transition: color .2s;
-}
-.nav-links a:hover { color: var(--gold-dark); }
-
-/* Hero */
-.hero {
-  max-width: 1180px; margin: 0 auto; padding: 72px 24px 88px;
-  display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center;
-}
-.eyebrow {
-  color: var(--gold-dark); font-size: 13px; letter-spacing: .3em;
-  text-transform: uppercase; margin-bottom: 18px;
-}
-.hero h1 { font-size: clamp(56px, 8vw, 96px); line-height: 1; margin-bottom: 22px; }
-.tagline { color: var(--muted); font-size: 19px; margin-bottom: 36px; }
-.hero-media img {
-  width: 100%; aspect-ratio: 4 / 5; object-fit: cover;
-  border-radius: 4px; box-shadow: 0 24px 60px rgba(47, 40, 32, .16);
-}
-
-.btn {
-  display: inline-block; padding: 14px 34px;
-  border: 1px solid var(--gold); color: var(--gold-dark);
-  text-decoration: none; font-size: 13px; letter-spacing: .22em; text-transform: uppercase;
-  transition: background .25s, color .25s;
-}
-.btn:hover { background: var(--gold); color: #fff; }
-.btn-gold { background: var(--gold); color: #fff; }
-.btn-gold:hover { background: var(--gold-dark); border-color: var(--gold-dark); }
-
-/* Collection */
-.collection { max-width: 1180px; margin: 0 auto; padding: 24px 24px 90px; }
-.section-head { text-align: center; margin-bottom: 56px; }
-.section-head h2 { font-size: clamp(34px, 4vw, 48px); }
-.section-sub { color: var(--muted); font-size: 15px; letter-spacing: .06em; }
-
-.grid {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 28px;
-}
-.card {
-  background: #fff; border: 1px solid var(--line); border-radius: 4px;
-  overflow: hidden; display: flex; flex-direction: column;
-  transition: box-shadow .25s, transform .25s;
-}
-.card:hover { box-shadow: 0 18px 44px rgba(47, 40, 32, .12); transform: translateY(-3px); }
-.card-media { position: relative; background: var(--cream-2); }
-.main-img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
-.color-label {
-  position: absolute; left: 12px; bottom: 12px;
-  background: rgba(250, 246, 236, .92); color: var(--ink);
-  font-size: 11px; letter-spacing: .16em; text-transform: uppercase;
-  padding: 5px 12px; border-radius: 2px;
-}
-.thumbs {
-  display: flex; gap: 8px; padding: 12px 14px 0; overflow-x: auto;
-}
-.thumb {
-  flex: 0 0 52px; height: 66px; padding: 0; cursor: pointer;
-  border: 1px solid var(--line); border-radius: 3px; overflow: hidden;
-  background: none; opacity: .65; transition: opacity .2s, border-color .2s;
-}
-.thumb img { width: 100%; height: 100%; object-fit: cover; }
-.thumb.active { border-color: var(--gold); opacity: 1; }
-.card-body { padding: 16px 20px 24px; }
-.card-body h3 { font-size: 25px; margin-bottom: 4px; }
-.colors { color: var(--gold-dark); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 10px; }
-.desc { color: var(--muted); font-size: 14.5px; margin-bottom: 14px; }
-.price .now { font-size: 19px; font-weight: 500; color: var(--ink); }
-.price .was { color: var(--muted); text-decoration: line-through; font-size: 14px; margin-left: 8px; }
-.sale-tag {
-  margin-left: 10px; background: var(--gold); color: #fff;
-  font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase;
-  padding: 3px 9px; border-radius: 2px; vertical-align: 2px;
-}
-
-/* Order */
-.order {
-  background: var(--cream-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
-  padding: 88px 24px; text-align: center;
-}
-.order-inner { max-width: 620px; margin: 0 auto; }
-.order h2 { font-size: clamp(32px, 4vw, 44px); margin-bottom: 16px; }
-.order p { color: var(--muted); font-size: 16.5px; margin-bottom: 32px; }
-
-/* Footer */
-.footer { padding: 64px 24px 40px; text-align: center; }
-.footer-mark { font-size: 20px; letter-spacing: .3em; margin-bottom: 24px; }
-.socials { display: flex; justify-content: center; gap: 36px; margin-bottom: 32px; }
-.socials a {
-  display: flex; align-items: center; gap: 9px;
-  color: var(--muted); text-decoration: none; font-size: 13px;
-  letter-spacing: .14em; text-transform: uppercase; transition: color .2s;
-}
-.socials a:hover { color: var(--gold-dark); }
-.socials svg { width: 20px; height: 20px; }
-.copyright { color: var(--muted); font-size: 12.5px; letter-spacing: .08em; }
-
-@media (max-width: 980px) {
-  .grid { grid-template-columns: repeat(2, 1fr); }
-  .hero { grid-template-columns: 1fr; padding: 48px 24px 64px; gap: 40px; }
-  .hero-media { max-width: 440px; }
-}
-@media (max-width: 620px) {
-  .grid { grid-template-columns: 1fr; gap: 32px; }
-  .nav-links a { margin-left: 16px; font-size: 11.5px; }
-  .wordmark { font-size: 18px; }
-  .hero h1 { font-size: 52px; }
-  .socials { gap: 22px; }
-  .socials a span { display: none; }
-}
-'''
-
-js = '''document.querySelectorAll('.card').forEach(function (card) {
-  var main = card.querySelector('.main-img');
-  var label = card.querySelector('.color-label');
-  card.querySelectorAll('.thumb').forEach(function (thumb) {
-    thumb.addEventListener('click', function () {
-      card.querySelectorAll('.thumb').forEach(function (t) { t.classList.remove('active'); });
-      thumb.classList.add('active');
-      main.src = thumb.getAttribute('data-full');
-      main.alt = card.querySelector('h3').textContent + ' in ' + thumb.getAttribute('data-color');
-      label.textContent = thumb.getAttribute('data-color');
-    });
-  });
-});
-'''
-
 with open(os.path.join(SITE, "index.html"), "w") as f:
     f.write(html)
-with open(os.path.join(SITE, "style.css"), "w") as f:
-    f.write(css)
-with open(os.path.join(SITE, "script.js"), "w") as f:
-    f.write(js)
-print("built", os.listdir(SITE))
+print("index.html rebuilt:", len(families), "families,", sum(len(f[2]) for f in families), "products")

@@ -150,3 +150,17 @@ h1, h2, h3, .wordmark, .footer-mark {
   .socials { gap: 22px; }
   .socials a span { display: none; }
 }
+
+/* Family sections + named-product cards */
+.family { text-align: center; margin: 72px 0 36px; }
+.family:first-of-type { margin-top: 0; }
+.family-name { font-size: clamp(26px, 3vw, 34px); font-weight: 500; }
+.family-desc { color: var(--muted); font-size: 14.5px; }
+.card-body .code {
+  color: var(--gold-dark); font-size: 12px; letter-spacing: .2em;
+  text-transform: uppercase; margin-bottom: 8px;
+}
+.card-body .ar {
+  font-family: 'Cairo', sans-serif; color: var(--muted);
+  font-size: 14px; direction: rtl; text-align: left; margin-bottom: 12px;
+}
