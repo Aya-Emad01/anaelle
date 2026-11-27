@@ -66,6 +66,13 @@ def card_html(code, name, arabic, price, photos):
     if price:
         new, old = price
         price_html = f'<div class="price"><span class="now">{new} EGP</span> <span class="was">{old} EGP</span> <span class="sale-tag">Sale</span></div>'
+    order_html = (
+        f'<div class="card-order">'
+        f'<a class="btn btn-card{" btn-card-sold" if sold else ""}" href="https://ig.me/m/anaelle.eg" target="_blank" rel="noopener">'
+        f'{"Sold Out - Enquire" if sold else "Order on Instagram"}</a>'
+        f'<p class="order-hint">Mention code <strong>{code}</strong> in your DM</p>'
+        f'</div>'
+    )
     return f'''
       <article class="card reveal{" sold" if sold else ""}" id="{code.lower()}">
         <div class="card-media">
@@ -78,6 +85,7 @@ def card_html(code, name, arabic, price, photos):
           <p class="code">{code}</p>
           <p class="ar" dir="rtl" lang="ar">{arabic}</p>
           {price_html}
+          {order_html}
         </div>
       </article>'''
 

@@ -211,3 +211,16 @@ html.js .reveal.in { opacity: 1; transform: none; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   html.js .reveal { opacity: 1; transform: none; }
 }
+
+/* Card order button */
+.card-order { margin-top: 14px; text-align: center; }
+.btn-card {
+  display: inline-block; width: 100%; box-sizing: border-box;
+  padding: 10px 14px; font-size: 11px; letter-spacing: .18em; text-transform: uppercase;
+}
+.order-hint { font-size: 11.5px; color: #9a8f77; margin-top: 7px; letter-spacing: .02em; }
+.order-hint strong { color: var(--gold-dark); font-weight: 500; letter-spacing: .08em; }
+.btn-card-sold {
+  background: transparent; border-color: #cfc4ab; color: #9a8f77;
+}
+.btn-card-sold:hover { background: #efe8d8; color: #7a715c; border-color: #b9ad92; box-shadow: none; transform: none; }
