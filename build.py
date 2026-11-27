@@ -52,7 +52,10 @@ families = [
     ]),
 ]
 
+SOLD_OUT = {"ANL-BK-02","ANL-BK-04","ANL-BG-05","ANL-BW-07","ANL-HV-08","ANL-BK-16","ANL-RD-17","ANL-BR-18"}
+
 def card_html(code, name, arabic, price, photos):
+    sold = code in SOLD_OUT
     thumbs = ""
     if len(photos) > 1:
         thumbs = '<div class="thumbs">' + "".join(
@@ -64,9 +67,10 @@ def card_html(code, name, arabic, price, photos):
         new, old = price
         price_html = f'<div class="price"><span class="now">{new} EGP</span> <span class="was">{old} EGP</span> <span class="sale-tag">Sale</span></div>'
     return f'''
-      <article class="card" id="{code.lower()}">
+      <article class="card{" sold" if sold else ""}" id="{code.lower()}">
         <div class="card-media">
           <img class="main-img" src="{photos[0]}" alt="{name}">
+          {'<span class="soldout-tag">Sold out</span>' if sold else ''}
         </div>
         {thumbs}
         <div class="card-body">

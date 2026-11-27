@@ -164,3 +164,12 @@ h1, h2, h3, .wordmark, .footer-mark {
   font-family: 'Cairo', sans-serif; color: var(--muted);
   font-size: 14px; direction: rtl; text-align: left; margin-bottom: 12px;
 }
+
+/* Sold out state */
+.card.sold .card-media .main-img, .card.sold .thumb img { filter: grayscale(.45); opacity: .75; }
+.soldout-tag {
+  position: absolute; top: 12px; right: 12px;
+  background: rgba(47,40,32,.85); color: #f3ecdc;
+  font-size: 11px; letter-spacing: .2em; text-transform: uppercase;
+  padding: 6px 14px; border-radius: 2px;
+}
