@@ -56,7 +56,7 @@ def card_html(code, name, arabic, price, photos):
     thumbs = ""
     if len(photos) > 1:
         thumbs = '<div class="thumbs">' + "".join(
-            f'<button class="thumb{" active" if i==0 else ""}" data-full="imgs/{fn}" aria-label="Photo {i+1} of {name}"><img src="imgs/{fn}" alt="{name}, photo {i+1}" loading="lazy"></button>'
+            f'<button class="thumb{" active" if i==0 else ""}" data-full="{fn}" aria-label="Photo {i+1} of {name}"><img src="{fn}" alt="{name}, photo {i+1}" loading="lazy"></button>'
             for i, fn in enumerate(photos)
         ) + '</div>'
     price_html = ""
@@ -66,7 +66,7 @@ def card_html(code, name, arabic, price, photos):
     return f'''
       <article class="card" id="{code.lower()}">
         <div class="card-media">
-          <img class="main-img" src="imgs/{photos[0]}" alt="{name}">
+          <img class="main-img" src="{photos[0]}" alt="{name}">
         </div>
         {thumbs}
         <div class="card-body">
@@ -124,7 +124,7 @@ html = f'''<!DOCTYPE html>
     <a class="btn" href="#collection">Shop the Collection</a>
   </div>
   <div class="hero-media">
-    <img src="imgs/img7.jpg" alt="Anaelle Burgundy Shine tote">
+    <img src="img7.jpg" alt="Anaelle Burgundy Shine tote">
   </div>
 </section>
 
