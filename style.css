@@ -166,7 +166,6 @@ h1, h2, h3, .wordmark, .footer-mark {
 }
 
 /* Sold out state */
-.card.sold .card-media .main-img, .card.sold .thumb img { filter: grayscale(.45); opacity: .75; }
 .soldout-tag {
   position: absolute; top: 12px; right: 12px;
   background: rgba(47,40,32,.85); color: #f3ecdc;
